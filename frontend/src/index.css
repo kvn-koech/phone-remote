@@ -1,0 +1,242 @@
+:root {
+  --bg-dark: #0f172a;
+  --bg-panel: rgba(30, 41, 59, 0.7);
+  --primary: #3b82f6;
+  --primary-glow: rgba(59, 130, 246, 0.5);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --button-bg: rgba(51, 65, 85, 0.8);
+  --button-hover: rgba(71, 85, 105, 0.9);
+  --button-active: #2563eb;
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.5);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 70%);
+}
+
+#root {
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.remote-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+  gap: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--danger);
+  box-shadow: 0 0 8px var(--danger-glow);
+  transition: all 0.3s ease;
+}
+
+.status-dot.connected {
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: center;
+  justify-items: center;
+}
+
+/* Glassmorphism Button Base */
+.remote-btn {
+  background: var(--button-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  color: var(--text-main);
+  font-size: 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.remote-btn:hover {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.remote-btn:active {
+  background: var(--button-active);
+  transform: translateY(1px);
+  box-shadow: 0 0 15px var(--primary-glow);
+  border-color: var(--primary);
+}
+
+.remote-btn.power {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--danger);
+}
+
+.remote-btn.power:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.remote-btn.power:active {
+  background: var(--danger);
+  color: white;
+  box-shadow: 0 0 15px var(--danger-glow);
+}
+
+/* Specific Sizes */
+.btn-round {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.btn-pill {
+  width: 100%;
+  height: 60px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* D-Pad Styling */
+.dpad-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 2rem auto;
+  background: var(--bg-panel);
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dpad-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dpad-btn:hover {
+  color: var(--text-main);
+  transform: scale(1.1);
+}
+
+.dpad-btn:active {
+  color: var(--primary);
+  text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.dpad-up { top: 15px; left: 50%; transform: translateX(-50%); }
+.dpad-down { bottom: 15px; left: 50%; transform: translateX(-50%); }
+.dpad-left { left: 15px; top: 50%; transform: translateY(-50%); }
+.dpad-right { right: 15px; top: 50%; transform: translateY(-50%); }
+
+.dpad-ok {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.1), 0 5px 15px rgba(0, 0, 0, 0.4);
+  color: var(--text-main);
+  font-weight: bold;
+  font-size: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dpad-ok:hover {
+  background: linear-gradient(145deg, #283548, #162238);
+}
+
+.dpad-ok:active {
+  background: var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow);
+  transform: scale(0.95);
+}
+
+.volume-channel-group {
+  display: flex;
+  justify-content: space-between;
+  background: var(--bg-panel);
+  border-radius: 30px;
+  padding: 0.5rem;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.vertical-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vertical-group span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
